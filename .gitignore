@@ -5,9 +5,15 @@
 backend/node_modules
 backend/.env
 backend/package-lock.json
+backend/target
 
 # Frontend
 frontend/node_modules
 frontend/.env
 frontend/package-lock.json
 frontend/build
+
+# OS / editor
+.DS_Store
+.idea
+.vscode

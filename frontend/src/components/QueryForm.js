@@ -1,43 +1,45 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import PropTypes from "prop-types";
 
 const QueryForm = ({ onSubmit }) => {
   const [formData, setFormData] = useState({
-    studentName: '',
-    question: '',
-    category: 'General'
+    studentName: "",
+    question: "",
+    category: "General",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const navigate = useNavigate();
+  const [error, setError] = useState("");
 
   const categories = [
-    'General',
-    'Academic',
-    'Administrative',
-    'Technical',
-    'Financial'
+    "General",
+    "Academic",
+    "Administrative",
+    "Technical",
+    "Financial",
   ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setIsSubmitting(true);
 
     try {
       await onSubmit(formData);
-      navigate('/success'); // Redirect after successful submission
+      setFormData({
+        studentName: "",
+        question: "",
+        category: "General",
+      });
     } catch (err) {
-      setError(err.message || 'Failed to submit query');
+      setError(err.message || "Failed to submit query");
     } finally {
       setIsSubmitting(false);
     }
@@ -46,7 +48,7 @@ const QueryForm = ({ onSubmit }) => {
   return (
     <div className="query-form-container">
       <h2>Submit New Query</h2>
-      
+
       {error && <div className="error-message">{error}</div>}
 
       <form onSubmit={handleSubmit} className="query-form">
@@ -73,8 +75,10 @@ const QueryForm = ({ onSubmit }) => {
             onChange={handleChange}
             required
           >
-            {categories.map(cat => (
-              <option key={cat} value={cat}>{cat}</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
             ))}
           </select>
         </div>
@@ -93,12 +97,8 @@ const QueryForm = ({ onSubmit }) => {
           />
         </div>
 
-        <button 
-          type="submit" 
-          className="submit-btn"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Submitting...' : 'Submit Query'}
+        <button type="submit" className="submit-btn" disabled={isSubmitting}>
+          {isSubmitting ? "Submitting..." : "Submit Query"}
         </button>
       </form>
     </div>
@@ -106,7 +106,7 @@ const QueryForm = ({ onSubmit }) => {
 };
 
 QueryForm.propTypes = {
-  onSubmit: PropTypes.func.isRequired
+  onSubmit: PropTypes.func.isRequired,
 };
 
 export default QueryForm;
